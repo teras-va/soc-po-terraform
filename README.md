@@ -1,3 +1,10 @@
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+# soc-po-terraform
+AWS CloudTrail × EventBridge × SNS を用いたセキュリティ監視PoC。ルートログイン、IAM変更、ログイン失敗を検知するSOC構成をTerraformで実装。
+=======
+>>>>>>> 864b0e4 (initial commit: terraform project)
 # SOC PO Terraform（CloudTrail × EventBridge × SNS）
 
 AWS上の操作の中から、セキュリティ的に怪しいものだけを拾って通知するためのTerraformです。
@@ -64,3 +71,7 @@ terraform validate
 terraform plan
 terraform apply
 ```
+<<<<<<< HEAD
+=======
+>>>>>>> 4bfc0c2 (initial commit: terraform project)
+>>>>>>> 864b0e4 (initial commit: terraform project)
