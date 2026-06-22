@@ -1,10 +1,3 @@
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-# soc-po-terraform
-AWS CloudTrail × EventBridge × SNS を用いたセキュリティ監視PoC。ルートログイン、IAM変更、ログイン失敗を検知するSOC構成をTerraformで実装。
-=======
->>>>>>> 864b0e4 (initial commit: terraform project)
 # SOC PO Terraform（CloudTrail × EventBridge × SNS）
 
 AWS上の操作の中から、セキュリティ的に怪しいものだけを拾って通知するためのTerraformです。
@@ -15,13 +8,13 @@ CloudTrailでログを取り、EventBridgeで条件に合うイベントを検�
 
 ## 検知しているイベント
 
-### ① ルートログイン
+### ルートログイン
 ルートユーザーでのログイン。
 
-### ② IAM変更
+### IAM変更
 ユーザー作成、削除、ポリシー変更など。
 
-### ③ ログイン失敗
+### ログイン失敗
 ConsoleLoginの失敗イベント。
 
 ---
@@ -71,7 +64,20 @@ terraform validate
 terraform plan
 terraform apply
 ```
-<<<<<<< HEAD
-=======
->>>>>>> 4bfc0c2 (initial commit: terraform project)
->>>>>>> 864b0e4 (initial commit: terraform project)
+---
+
+## 追記
+
+### リージョン設計について
+当初は東京リージョン（ap-northeast-1）で構築していたが、
+ConsoleLoginなどのグローバル系イベントが us-east-1 に記録される特性があることを確認した。
+
+そのため、認証系イベントの検知については us-east-1 側にEventBridgeとSNSを構成し、検知漏れを防ぐ設計に変更した。
+
+### 通知可読性の課題
+SNS経由の通知がCloudTrailのJSONそのまま送信されており、読みづらいと感じた。 
+
+このため、Lambdaを用いて必要情報のみを抽出し、通知フォーマットを整形する改善を検討。
+
+### Terraform destroy時の課題
+S3バケット内にオブジェクトが残っている場合、terraform destroy が失敗する問題があったため、force_destroy = true を設定し、削除可能な構成とした。
