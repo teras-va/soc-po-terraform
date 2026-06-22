@@ -1,0 +1,9 @@
+# Ignore Terraform local state and plan files
+project/SOC PO/terraform.tfstate*
+project/SOC PO/tfplan
+project/SOC PO/*.tfplan
+project/SOC PO/crash.log
+project/SOC PO/*.tfvars
+
+# Ignore Terraform plugin cache
+project/SOC PO/.terraform/
